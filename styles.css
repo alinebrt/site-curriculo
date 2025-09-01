@@ -1,0 +1,275 @@
+/* ============================================
+   Estilos gerais
+   - CSS puro, sem Bootstrap ou similares.
+   - Comentários explicam as seções principais.
+   ============================================ */
+:root{
+  --bg: #0b0f14;
+  --card: #121822;
+  --muted: #9fb2c8;
+  --text: #e6edf3;
+  --brand: #6aa1ff;
+  --accent: #79ffa8;
+  --ring: rgba(106,161,255,.45);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  margin: 0;
+  padding: 0;
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: linear-gradient(180deg, #0b0f14 0%, #0b1118 100%);
+  color: var(--text);
+}
+
+a{ color: var(--brand); text-decoration: none; }
+a:hover{ text-decoration: underline; }
+
+/* ============================================
+   Cabeçalho e navegação (presente em todas as páginas)
+   ============================================ */
+.site-header{
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(11,15,20,.7);
+  backdrop-filter: saturate(140%) blur(8px);
+  border-bottom: 1px solid #1f2733;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: .75rem 1rem;
+}
+
+.brand{
+  font-weight: 700;
+  font-size: 1.1rem;
+  background: linear-gradient(90deg, var(--brand), var(--accent));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.menu{
+  list-style: none;
+  display: flex;
+  gap: .75rem;
+  margin: 0;
+  padding: 0;
+}
+
+.menu a{
+  display: inline-block;
+  padding: .5rem .75rem;
+  border-radius: 999px;
+  transition: all .2s ease;
+}
+
+.menu a:hover{
+  background: #16202d;
+  text-decoration: none;
+}
+
+/* ============================================
+   Layout base
+   ============================================ */
+main#conteudo{
+  width: min(1100px, 92vw);
+  margin: 2rem auto;
+  padding: 0 0 3rem;
+}
+
+.site-footer{
+  border-top: 1px solid #1f2733;
+  padding: 1.25rem 1rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* ============================================
+   Hero da página inicial
+   ============================================ */
+.home .hero{
+  display: grid;
+  grid-template-columns: 1.3fr .9fr;
+  gap: 2rem;
+  align-items: center;
+  background: radial-gradient(1200px 600px at 20% -10%, rgba(106,161,255,.12), transparent 40%),
+              radial-gradient(900px 500px at 100% 0%, rgba(121,255,168,.10), transparent 35%);
+  border: 1px solid #1f2733;
+  border-radius: 1.25rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.hero-text h1{
+  margin: 0 0 .5rem;
+  line-height: 1.1;
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+}
+
+.highlight{ color: var(--accent); }
+
+.lead{ color: var(--muted); max-width: 60ch; }
+
+.cta{ display: flex; gap: .75rem; margin-top: 1.5rem; }
+
+.hero-card{
+  aspect-ratio: 1 / 1;
+  border-radius: 1rem;
+  border: 1px solid #1f2733;
+  box-shadow: 0 10px 30px rgba(0,0,0,.25);
+  overflow: hidden; /* Garante que a imagem não saia fora do border-radius */
+}
+
+.hero-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Faz a imagem cobrir o espaço sem distorcer */
+}
+
+/* ============================================
+   Seções de conteúdo
+   ============================================ */
+.content{
+  display: grid;
+  gap: 1rem;
+}
+
+.card{
+  background: var(--card);
+  border: 1px solid #1f2733;
+  border-radius: 1rem;
+  padding: 1.25rem 1.5rem;
+  line-height: 1.6;
+}
+.card p:first-child{ margin-top: 0; }
+.card p:last-child{ margin-bottom: 0; }
+
+.quick-facts .facts{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: .5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.grid-portfolio{
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.tile{
+  background: var(--card);
+  border: 1px solid #1f2733;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.tile h2 { margin: 0; }
+.tile p { color: var(--muted); margin: 0 0 auto; }
+.tile a { margin-top: .5rem; }
+
+
+/* ============================================
+   Formulário (apenas visual)
+   ============================================ */
+.form{
+  display: grid;
+  gap: .5rem;
+  background: var(--card);
+  border: 1px solid #1f2733;
+  border-radius: 1rem;
+  padding: 1rem;
+}
+
+label{ font-weight: 500; }
+
+input, textarea{
+  width: 100%;
+  background: #0d141d;
+  color: var(--text);
+  border: 1px solid #1f2733;
+  border-radius: .75rem;
+  padding: .75rem .9rem;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input:focus, textarea:focus{
+  border-color: var(--brand);
+  box-shadow: 0 0 0 .2rem var(--ring);
+}
+
+.form-actions{
+  display: flex;
+  gap: .5rem;
+  justify-content: flex-start;
+  margin-top: .5rem;
+}
+
+.form-note{
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+/* ============================================
+   Botões utilitários
+   ============================================ */
+.btn{
+  display: inline-block;
+  padding: .6rem 1rem;
+  border-radius: .9rem;
+  background: linear-gradient(180deg, #1a3a70, #12274a);
+  color: white;
+  border: 1px solid #284a86;
+  font-weight: 600;
+  text-align: center;
+  transition: transform .08s ease, filter .2s ease;
+}
+
+.btn:hover{
+  text-decoration: none;
+  filter: brightness(1.15);
+}
+
+.btn:active{
+  transform: translateY(1px);
+}
+
+.btn.outline{
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #2a3750;
+}
+
+.btn.small{ font-size: .9rem; padding: .45rem .8rem; }
+
+/* ============================================
+   Responsividade
+   ============================================ */
+@media (max-width: 860px){
+  .home .hero{
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  .hero-card{
+    max-width: 280px;
+    margin: 0 auto;
+  }
+}
+@media (max-width: 600px) {
+  .site-header{
+    flex-direction: column;
+    gap: .75rem;
+  }
+  .menu{
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .4rem;
+  }
+}
